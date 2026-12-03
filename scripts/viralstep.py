@@ -100,7 +100,6 @@ Accepted commands (add -h/--help after command for more details):
 	General
 	---------------------------------------------------------------------------------------
 	help             Display this help page
-	validate         Ensure all required packages and software are installed (will run through all functions with test data)
 	
 	'''
 		parser = argparse.ArgumentParser(prog="viralstep", description='ViralSTEP: Viral Syndromic Target Enrichment Pipeline', usage=self.HELP)
@@ -133,6 +132,7 @@ Accepted commands (add -h/--help after command for more details):
 		skip = if found, do not make any changes
 		"""
 		db_dir = os.path.join(self.script_path, 'blastdb')
+		action = "overwrite" # no existing BLASTDB found: download a fresh copy
 		if os.path.isdir(db_dir):
 			while True:
 				answer = input("BLASTDB found at %s. Choose update action {'overwrite', 'update', 'skip'}: " %(db_dir))
@@ -522,7 +522,7 @@ Common options:
 		try: #subprocess.call can be used instead, remove check=True
 			subprocess.run(['ruby', baitstools, '-v'], stdout=subprocess.DEVNULL, check=True)
 			subprocess.run(['ruby', baitstools, 'tilebaits', '-v'], stdout=subprocess.DEVNULL, check=True)
-		except CalledProcessError:
+		except (subprocess.CalledProcessError, FileNotFoundError):
 			exit("Something went wrong when executing BaitsTools. Ensure the software is located %s" %(os.path.dirname(baitstools)))
 		
 		params = ['ruby', baitstools, 'tilebaits', '-i', args.input,\

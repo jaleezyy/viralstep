@@ -197,8 +197,10 @@ Accepted commands (add -h/--help after command for more details):
 ViralSTEP is research software. The individual design and statistics filters are the parts used to
 build the published bait sets and are the parts to rely on.
 
+- If the conda environment is not active, `./viralstep` fails with a misleading error. The import
+  block falls back to a second import path when the first raises `ModuleNotFoundError`, so a missing
+  dependency such as Biopython is reported as `No module named 'classification'` rather than as the
+  missing dependency it is. If you see that message, run `conda activate viralstep` and try again.
 - The convenience wrappers `download`, `downloadvhost`, `downloadbaits`, `downloadstats`, `baits`
   and `stats` are not implemented and do nothing. Run the individual commands instead.
-- `validate` is listed in the help text but is not an accepted command; calling it is an error.
-- `downloadblastdb` fails if no BLAST database directory already exists.
 - `normalize` is experimental.
