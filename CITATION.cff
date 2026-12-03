@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "ViralSTEP: Viral Syndromic Target Enrichment Pipeline"
+abstract: >-
+  ViralSTEP designs hybridization probes (baits) for target enrichment of viruses
+  from complex samples. Reference virus genomes are classified by family and host,
+  tiled into candidate baits, then filtered by physical properties, syndromic
+  grouping, cross-hybridization against non-viral targets, sequence redundancy and
+  host range. A statistics branch summarizes a finished bait set by virus family,
+  GC content, melting temperature, and depth and breadth of coverage against
+  intended targets. The repository also contains EvoBaits, an extension that
+  designs baits from ancestral sequence reconstruction.
+type: software
+authors:
+  - family-names: Nasir
+    given-names: Jalees A.
+    affiliation: "M.G. DeGroote Institute for Infectious Disease Research and Department of Biochemistry and Biomedical Sciences, McMaster University, Hamilton, Ontario, Canada"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # TODO: add Jalees's ORCID iD
+license: MIT
+repository-code: "https://github.com/jaleezyy/viralstep"
+version: 1.0.0
+date-released: "2026-12-03"  # TODO: set to the actual release date if it differs
+keywords:
+  - bait capture
+  - target enrichment
+  - hybridization probes
+  - virus genomics
+  - clinical metagenomics
+  - bioinformatics
