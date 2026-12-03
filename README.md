@@ -144,13 +144,9 @@ usage: viralstep <command> [<args>]
 
 Accepted commands (add -h/--help after command for more details):
         ---------------------------------------------------------------------------------------
-        Download Software, Packages, Public Databases
+        Download Public Databases
         ---------------------------------------------------------------------------------------
-        download         Download all required software, language interpreters, and packages (i.e., R, Python, Ruby, Perl) (NOT IMPLEMENTED)
-        downloadvhost    Download VHost-Classifier and update corresponding Virus-Host DB file (NOT IMPLEMENTED)
-        downloadbaits    Download required software and packages for bait tiling and filtering (i.e., BaitsTools) (NOT IMPLEMENTED)
         downloadblastdb  Download (or update existing) BLASTn database (only nt)
-        downloadstats    Download required software and packages for summary statistics and plots (NOT IMPLEMENTED)
 
         ---------------------------------------------------------------------------------------
         Classification
@@ -168,7 +164,6 @@ Accepted commands (add -h/--help after command for more details):
         ---------------------------------------------------------------------------------------
         Bait Design
         ---------------------------------------------------------------------------------------
-        baits            Run default bait design protocol for a given FASTA file (NOT IMPLEMENTED)
         tilebaits        Run BaitsTools (tilebaits) for given input FASTA, bait length, offset, GC Content range
         tmbaits          Run melting temperature filter for given FASTA and temperature range (inclusive)
         syndromicbaits   Run syndromic filter for given FASTA, classification database file, and desired syndrome
@@ -180,7 +175,6 @@ Accepted commands (add -h/--help after command for more details):
         ---------------------------------------------------------------------------------------
         Statistics
         ---------------------------------------------------------------------------------------
-        stats            Run all modules for bait statistics given a bait set FASTA file (NOT IMPLEMENTED; run the modules below individually)
         proportion       Breakdown bait set by virus family and Baltimore classifiers (i.e., +ssRNA, dsDNA, etc.)
         physprop         Calculate GC Content and melting temperature for a given FASTA file with baits
         coverage         Calculate depth and breadth of coverage for a given bait set FASTA (optionally provided reference)
@@ -201,6 +195,4 @@ build the published bait sets and are the parts to rely on.
   block falls back to a second import path when the first raises `ModuleNotFoundError`, so a missing
   dependency such as Biopython is reported as `No module named 'classification'` rather than as the
   missing dependency it is. If you see that message, run `conda activate viralstep` and try again.
-- The convenience wrappers `download`, `downloadvhost`, `downloadbaits`, `downloadstats`, `baits`
-  and `stats` are not implemented and do nothing. Run the individual commands instead.
 - `normalize` is experimental.
