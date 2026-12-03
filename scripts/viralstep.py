@@ -56,11 +56,7 @@ Accepted commands (add -h/--help after command for more details):
 	---------------------------------------------------------------------------------------
 	Download Software, Packages, Public Databases
 	---------------------------------------------------------------------------------------
-	download         Download all required software, language interpreters, and packages (i.e., R, Python, Ruby, Perl) 
-	downloadvhost    Download VHost-Classifier and update corresponding Virus-Host DB file 
-	downloadbaits    Download required software and packages for bait tiling and filtering (i.e., BaitsTools)
 	downloadblastdb  Download (or update existing) BLASTn database (only nt)
-	downloadstats    Download required software and packages for summary statistics and plots
 	
 	---------------------------------------------------------------------------------------
 	Classification
@@ -78,7 +74,6 @@ Accepted commands (add -h/--help after command for more details):
 	---------------------------------------------------------------------------------------	
 	Bait Design
 	---------------------------------------------------------------------------------------
-	baits            Run default bait design protocol for a given FASTA file (SKIPS syndromicbaits and humanwgc)
 	tilebaits        Run BaitsTools (tilebaits) for given input FASTA, bait length, offset, GC Content range
 	tmbaits	         Run melting temperature filter for given FASTA and temperature range (inclusive)
 	syndromicbaits   Run syndromic filter for given FASTA, classification database file, and desired syndrome
@@ -90,7 +85,6 @@ Accepted commands (add -h/--help after command for more details):
 	---------------------------------------------------------------------------------------	
 	Statistics
 	---------------------------------------------------------------------------------------
-	stats            Run all modules for bait statistics given a bait set FASTA file using default settings
 	proportion       Breakdown bait set by virus family and Baltimore classifiers (i.e., +ssRNA, dsDNA, etc.)
 	physprop         Calculate GC Content and melting temperature for a given FASTA file with baits
 	coverage         Calculate depth and breadth of coverage for a given bait set FASTA (optionally provided reference)
@@ -103,11 +97,11 @@ Accepted commands (add -h/--help after command for more details):
 	
 	'''
 		parser = argparse.ArgumentParser(prog="viralstep", description='ViralSTEP: Viral Syndromic Target Enrichment Pipeline', usage=self.HELP)
-		parser.add_argument('command', choices=['download', 'downloadvhost', 'downloadbaits', 'downloadblastdb', 'downloadstats',
+		parser.add_argument('command', choices=['downloadblastdb',
 												'updatetax', 'generatedb', 'classify', 
 												'vhost_update', 'vhost_filter', 
-												'baits', 'tilebaits', 'tmbaits', 'syndromicbaits', 'crosshybaits', 'redundbaits', 'humanwgc', 'normalize', 
-												'stats', 'proportion', 'physprop', 'coverage', 'plots', 'help'],
+												'tilebaits', 'tmbaits', 'syndromicbaits', 'crosshybaits', 'redundbaits', 'humanwgc', 'normalize',
+												'proportion', 'physprop', 'coverage', 'plots', 'help'],
 												help='Subcommand to run')
 
 		args=parser.parse_args(sys.argv[1:2])
@@ -118,10 +112,6 @@ Accepted commands (add -h/--help after command for more details):
 	def help(self):
 		exit(self.HELP.replace("%s" %("%(prog)s"), "usage: viralstep"))
 	
-	def downloadstats(self):
-		"""
-		Download R packages mainly
-		"""
 	
 	def downloadblastdb(self):
 		"""
@@ -149,13 +139,6 @@ Accepted commands (add -h/--help after command for more details):
 		if action == "skip":
 			crosshyb.blastdb(False, True)
 		
-	
-	def downloadbaits(self):
-		"""
-		Pull all necessary git repos, packages
-		"""
-		pass
-
 	def vhost_update(self):
 		"""
 		Consider importing function from human diagnostic filter
@@ -172,19 +155,7 @@ Accepted commands (add -h/--help after command for more details):
 				print("Blank or invalid entry! Defaulting to VHost-Classifier location")
 				dest = vhost_dir
 				break
-		human.download_db(dest)
-			
-	def downloadvhost(self):
-		"""
-		Pull from repo
-		"""
-		pass
-	
-	def download(self):
-		"""
-		Invoke individual download functions above
-		"""
-		pass
+		human.download_db(dest)		
 	
 	def updatetax(self):
 		"""
@@ -590,12 +561,6 @@ Common options:
 
 		subprocess.run(params)
 	
-	def baits(self): ### May remove
-		"""
-		Run all bait steps (above) with default settings
-		"""
-		pass
-	
 	def plots(self):
 		"""
 		Will keep zeroes by default"
@@ -724,13 +689,6 @@ Use -h/--help for more details.
 			subprocess.run(params)
 		else:
 			print("Missing script 'proportion.py'")
-	
-	def stats(self): ### May remove
-		"""
-		Run all statistical modules (above) with default settings
-		"""
-		exit("Run individually for now...")
-	
 
 if __name__ == '__main__':
 	MainBase()
