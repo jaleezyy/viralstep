@@ -16,6 +16,8 @@ relevant virus bait capture associated with respiratory symptomology. *Manuscrip
 Please also cite the third-party software ViralSTEP invokes, listed under
 [Dependencies](#dependencies).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24797776.svg)](https://doi.org/10.5281/zenodo.24797776)
+
 ## License
 
 ViralSTEP is released under the MIT License — see [LICENSE.txt](LICENSE.txt).
