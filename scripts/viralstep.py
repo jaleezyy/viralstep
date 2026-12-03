@@ -56,14 +56,14 @@ Accepted commands (add -h/--help after command for more details):
 	---------------------------------------------------------------------------------------
 	Download Software, Packages, Public Databases
 	---------------------------------------------------------------------------------------
-	download         Download all required software, lanuage interpreters, and packages (i.e., R, Python, Ruby, Perl) 
+	download         Download all required software, language interpreters, and packages (i.e., R, Python, Ruby, Perl) 
 	downloadvhost    Download VHost-Classifier and update corresponding Virus-Host DB file 
 	downloadbaits    Download required software and packages for bait tiling and filtering (i.e., BaitsTools)
 	downloadblastdb  Download (or update existing) BLASTn database (only nt)
 	downloadstats    Download required software and packages for summary statistics and plots
 	
 	---------------------------------------------------------------------------------------
-	Classifcation
+	Classification
 	---------------------------------------------------------------------------------------
 	updatetax        Update required taxonomy files for Taxonkit (will install to $HOME/.taxonkit)
 	generatedb       From a given FASTA file, generate classification database file (.csv)
@@ -84,14 +84,14 @@ Accepted commands (add -h/--help after command for more details):
 	syndromicbaits   Run syndromic filter for given FASTA, classification database file, and desired syndrome
 	crosshybaits     Run cross-hybridization filter for viral bait set
 	redundbaits      Run filter to remove highly similar (sequence space) baits
-	humanwgc         Run filter to remove non-human virus targetting baits (uses Virus-Host DB)
+	humanwgc         Run filter to remove non-human virus targeting baits (uses Virus-Host DB)
 	normalize        Generate a randomized subset bait set with a maximum number of sequences per virus family (EXPERIMENTAL)
 	
 	---------------------------------------------------------------------------------------	
 	Statistics
 	---------------------------------------------------------------------------------------
 	stats            Run all modules for bait statistics given a bait set FASTA file using default settings
-	proportion       Breakdown bait set by virus family and Balitmore classifers (i.e., +ssRNA, dsDNA, etc.)
+	proportion       Breakdown bait set by virus family and Baltimore classifiers (i.e., +ssRNA, dsDNA, etc.)
 	physprop         Calculate GC Content and melting temperature for a given FASTA file with baits
 	coverage         Calculate depth and breadth of coverage for a given bait set FASTA (optionally provided reference)
 	plots            Generate summary virus family coverage plots
@@ -414,8 +414,8 @@ Accepted commands (add -h/--help after command for more details):
 	def tmbaits_args(self):
 		parser = argparse.ArgumentParser(prog="viralstep tmbaits", description="Melting temperature filter for a given bait set.")
 		parser.add_argument('-i', '--fasta', dest='input_fasta',required=True, help='Input FASTA file')
-		parser.add_argument('-min', '--mintemp', dest='min_temp', default=65, type=float, help='Minimum melting temperature in degrees Celcius (inclusive) (Default = 65.0)')
-		parser.add_argument('-max', '--maxtemp', dest='max_temp', default=95, type=float, help='Maximum melting temperature in degrees Celcius (inclusive) (Default = 95.0)')
+		parser.add_argument('-min', '--mintemp', dest='min_temp', default=65, type=float, help='Minimum melting temperature in degrees Celsius (inclusive) (Default = 65.0)')
+		parser.add_argument('-max', '--maxtemp', dest='max_temp', default=95, type=float, help='Maximum melting temperature in degrees Celsius (inclusive) (Default = 95.0)')
 		parser.add_argument('-tm', '--tmlist', dest='tm_list', default=None, help="Existing melting temperature list. Can be used to skip calculations and go straight to filter.")
 		return parser
 		
@@ -485,7 +485,7 @@ Common options:
 	-X, --threads [VALUE]			Number of threads (Default = 1)
 	    --gzip				Gzip output files
 """
-		parser = argparse.ArgumentParser(prog="viralstep tilebaits", description="Envoke BaitsTools (v1.6.7+) to tile baits from a given FASTA/FASTQ.", usage=USAGE)
+		parser = argparse.ArgumentParser(prog="viralstep tilebaits", description="Invoke BaitsTools (v1.6.7+) to tile baits from a given FASTA/FASTQ.", usage=USAGE)
 		### default settings
 		parser.add_argument('--default', dest='default', action='store_true', help="Run default parameters (see usage for details)")
 		parser.add_argument('--default-ncbi', dest='defaultncbi', action='store_true', help="Run default parameters assuming NCBI-style descriptions (see usage for details)")
@@ -624,7 +624,7 @@ Use -h/--help for more details.
 		parser.add_argument('-o', '--output', dest='output', required=True, help='Output directory name (REQUIRED)')
 		parser.add_argument('-p', '--phys-prop', dest='phys_prop', default="NULL", help='File containing GC content and melting temperature (in that order) for a bait set in TSV format')
 		parser.add_argument('-f', '--proportion', dest='proportion', default="NULL", help='File containing the number (and percentage) of baits per virus family in TSV format (family, number of baits, percentage of baits)')
-		parser.add_argument('-b', '--baltimore', dest='baltimore', default="NULL", help='File containing the number (and percentage) of baits per balitmore classifier (ex. +ssRNA, dsDNA, etc.) in TSV format (classifier, number of baits, percentage of baits)')
+		parser.add_argument('-b', '--baltimore', dest='baltimore', default="NULL", help='File containing the number (and percentage) of baits per Baltimore classifier (ex. +ssRNA, dsDNA, etc.) in TSV format (classifier, number of baits, percentage of baits)')
 		parser.add_argument('-c', '--coverage', dest='coverage', default="NULL", help='File containing coverage information in TSV format (accession, genome completeness, average depth of coverage)')
 		parser.add_argument('-s', '--syndrome', dest='syndrome', default='all', help='Examine coverage for specific groups of virus families (or syndromes). Input can be a comma-separated list of virus families or one of the accepted values (see usage above).')
 		parser.add_argument('--remove-zero', dest='remove_zero', action='store_true', help="Remove 0 coverage information from plots and tables (only applies if '--coverage' is provided)")
