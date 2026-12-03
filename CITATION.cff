@@ -15,11 +15,11 @@ authors:
   - family-names: Nasir
     given-names: Jalees A.
     affiliation: "M.G. DeGroote Institute for Infectious Disease Research and Department of Biochemistry and Biomedical Sciences, McMaster University, Hamilton, Ontario, Canada"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # TODO: add Jalees's ORCID iD
+    orcid: "https://orcid.org/0000-0002-6582-9085" 
 license: MIT
 repository-code: "https://github.com/jaleezyy/viralstep"
 version: 1.0.0
-date-released: "2026-12-03"  # TODO: set to the actual release date if it differs
+date-released: "2026-12-03"
 keywords:
   - bait capture
   - target enrichment
