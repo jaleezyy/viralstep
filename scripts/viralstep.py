@@ -54,7 +54,7 @@ class MainBase:
 
 Accepted commands (add -h/--help after command for more details):
 	---------------------------------------------------------------------------------------
-	Download Software, Packages, Public Databases
+	Download Public Databases
 	---------------------------------------------------------------------------------------
 	downloadblastdb  Download (or update existing) BLASTn database (only nt)
 	
@@ -578,7 +578,7 @@ Syndromes accepted include:
 	blood
 	gastro (or gastrointestinal)
 	human (for all human-relevant virus families)
-	csf (meaning cerebral spine fluid)
+	csf (meaning cerebrospinal fluid)
 	urine
 	sjf (meaning skin or joint fluid)
 	special (referring to special pathogens, zoonotics, vectorborne)

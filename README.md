@@ -13,10 +13,18 @@ Nasir JA, Baker SJC, Hackenberger D, Surette MG, Kozak RA, Mubareka S, McArthur 
 Syndromic Target Enrichment Pipeline (ViralSTEP): design and initial validation for clinically
 relevant virus bait capture associated with respiratory symptomology. *Manuscript in preparation.*
 
+To cite the software itself, cite the version you used. For v1.0.0:
+
+Nasir JA. ViralSTEP v1.0.0. Zenodo; 2026. https://doi.org/10.5281/zenodo.24797776
+
+All versions are archived under the concept DOI
+[10.5281/zenodo.24797775](https://doi.org/10.5281/zenodo.24797775), which resolves to the latest
+release.
+
 Please also cite the third-party software ViralSTEP invokes, listed under
 [Dependencies](#dependencies).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24797776.svg)](https://doi.org/10.5281/zenodo.24797776)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24797775.svg)](https://doi.org/10.5281/zenodo.24797775)
 
 ## License
 
